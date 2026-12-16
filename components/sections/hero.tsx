@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { nav, site } from "@/lib/content";
 import { MobileHero } from "./mobile-hero";
+import { asset } from "@/lib/asset";
 
 export function Hero() {
   const [reel, setReel] = useState(false);
@@ -21,8 +22,8 @@ export function Hero() {
       <div className="hidden lg:block">
       <OrbitHero
         brand={site.name}
-        logoSrc="/kay-logo-mark.webp"
-        heroImageSrc="/kay-hero.webp"
+        logoSrc={asset("/kay-logo-mark.webp")}
+        heroImageSrc={asset("/kay-hero.webp")}
         navItems={nav.map((n) => n.label)}
         navHrefs={nav.map((n) => n.href)}
         navCta="Enquire now"

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, Play, X } from "lucide-react";
 import { nav, offerings, site } from "@/lib/content";
+import { asset } from "@/lib/asset";
 
 // Phone and tablet hero. The 3D orbit hero is a fixed 1440px stage, which becomes unreadable when scaled
 // down, so below the lg breakpoint this stacked layout is shown instead.
@@ -22,7 +23,7 @@ export function MobileHero({ onWatch }: { onWatch: () => void }) {
       {/* top bar */}
       <header className="relative z-30 flex items-center justify-between px-5 pt-4 sm:px-8">
         <a href="#top" aria-label={site.name}>
-          <Image src="/kay-logo-mark.webp" alt={site.name} width={72} height={46} priority className="h-11 w-auto rounded-lg" />
+          <Image src={asset("/kay-logo-mark.webp")} alt={site.name} width={72} height={46} priority className="h-11 w-auto rounded-lg" />
         </a>
         <div className="flex items-center gap-2">
           <a href="#contact" className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white">Enquire</a>
@@ -94,7 +95,7 @@ export function MobileHero({ onWatch }: { onWatch: () => void }) {
           <ellipse cx="200" cy="70" rx="195" ry="62" fill="none" stroke="currentColor" strokeWidth="1" />
         </svg>
         <Image
-          src="/kay-hero.webp"
+          src={asset("/kay-hero.webp")}
           alt="K Creative founder"
           width={931}
           height={1689}

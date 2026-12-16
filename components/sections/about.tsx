@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { about } from "@/lib/content";
 import { SectionHeading } from "./section-heading";
+import { asset } from "@/lib/asset";
 
 export function About() {
   return (
@@ -8,8 +9,8 @@ export function About() {
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl bg-neutral-100">
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-brand/90 to-brand/0" />
-          <Image src="/kay-hero.webp" alt="K Creative founder" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain object-bottom" />
-          <Image src="/kay-logo-mark.webp" alt="" width={96} height={62} className="absolute top-5 left-5 rounded-xl shadow-lg" />
+          <Image src={asset("/kay-hero.webp")} alt="K Creative founder" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain object-bottom" />
+          <Image src={asset("/kay-logo-mark.webp")} alt="" width={96} height={62} className="absolute top-5 left-5 rounded-xl shadow-lg" />
         </div>
         <div>
           <SectionHeading eyebrow="About K Creative" title={about.title} />
