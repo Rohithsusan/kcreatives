@@ -5,6 +5,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { enquiryTopics, nav, offerings, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
+import { Reveal } from "@/components/immersive/scroll-fx";
 
 const field =
   "w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-ink placeholder:text-neutral-400 outline-none transition focus:border-ink focus:ring-4 focus:ring-black/5";
@@ -38,6 +39,7 @@ export function Contact() {
           </ul>
         </div>
 
+        <Reveal delay={0.1}>
         <form onSubmit={onSubmit} className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.35)] sm:p-10">
           <fieldset>
             <legend className="mb-3 text-sm font-semibold text-ink">I&apos;m interested in</legend>
@@ -69,6 +71,7 @@ export function Contact() {
           </button>
           {sent && <p className="mt-4 text-sm text-neutral-600" role="status">Your mail app should open with the enquiry ready to send.</p>}
         </form>
+        </Reveal>
       </div>
     </section>
   );

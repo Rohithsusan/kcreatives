@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, CalendarDays, Check, Clock, PlayCircle, Users } from "lucide-react";
 import { academy } from "@/lib/content";
+import { Reveal } from "@/components/immersive/scroll-fx";
 
 export function Academy() {
   const { recorded, courses, live } = academy;
@@ -32,8 +33,9 @@ export function Academy() {
           </ul>
 
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {courses.map((c) => (
-              <article key={c.title} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition hover:border-white/25">
+            {courses.map((c, i) => (
+              <Reveal key={c.title} delay={i * 0.12} className="flex">
+              <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition hover:border-white/25">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image src={c.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
                   <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-ink">{c.level}</span>
@@ -57,11 +59,13 @@ export function Academy() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Live training */}
+        <Reveal>
         <div id="live" className="mt-20 grid scroll-mt-24 gap-10 overflow-hidden rounded-3xl bg-brand p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <p className="font-display text-xl text-white/70">04</p>
@@ -93,6 +97,7 @@ export function Academy() {
             ))}
           </ol>
         </div>
+        </Reveal>
       </div>
     </section>
   );

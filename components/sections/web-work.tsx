@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { webProjects } from "@/lib/content";
 import { SectionHeading } from "./section-heading";
+import { Parallax, Reveal } from "@/components/immersive/scroll-fx";
 
 export function WebWork() {
   return (
@@ -20,12 +21,13 @@ export function WebWork() {
 
         <div className="mt-14 space-y-6">
           {webProjects.map((p, i) => (
+            <Reveal key={p.title}>
             <article
-              key={p.title}
               className="grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10 lg:grid-cols-[1.35fr_1fr]"
             >
               {/* desktop + mobile preview */}
               <div className={`relative pb-6 pr-10 sm:pr-16 ${i % 2 ? "lg:order-2" : ""}`}>
+                <Parallax distance={24}>
                 <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_24px_50px_-28px_rgba(0,0,0,0.35)]">
                   <div className="flex items-center gap-1.5 border-b border-neutral-200 bg-neutral-50 px-3 py-2">
                     <span className="size-2.5 rounded-full bg-brand" />
@@ -37,11 +39,14 @@ export function WebWork() {
                     <Image src={p.desktop} alt={`${p.title} desktop preview`} fill sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover" />
                   </div>
                 </div>
-                <div className="absolute right-0 bottom-0 w-[28%] max-w-[150px] overflow-hidden rounded-[1.4rem] border-[5px] border-ink bg-ink shadow-xl">
+                </Parallax>
+                <Parallax distance={-60} className="absolute right-0 bottom-0 w-[28%] max-w-[150px]">
+                <div className="overflow-hidden rounded-[1.4rem] border-[5px] border-ink bg-ink shadow-xl">
                   <div className="relative aspect-[9/19] overflow-hidden rounded-[1rem]">
                     <Image src={p.mobile} alt={`${p.title} mobile preview`} fill sizes="150px" className="object-cover" />
                   </div>
                 </div>
+                </Parallax>
               </div>
 
               <div>
@@ -63,6 +68,7 @@ export function WebWork() {
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>
